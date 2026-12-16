@@ -43,9 +43,9 @@ export function CinematicIntro() {
     hasPlayedThisLoad = true;
     const t0 = setTimeout(() => setVisible(true), 0);
     const t1 = setTimeout(() => setPhraseIdx(0), 900);
-    const t2 = setTimeout(() => setPhraseIdx(1), 1500);
-    const t3 = setTimeout(() => setPhraseIdx(2), 2100);
-    const tEnd = setTimeout(() => setVisible(false), 2950);
+    const t2 = setTimeout(() => setPhraseIdx(1), 2250);
+    const t3 = setTimeout(() => setPhraseIdx(2), 3600);
+    const tEnd = setTimeout(() => setVisible(false), 5000);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setVisible(false);

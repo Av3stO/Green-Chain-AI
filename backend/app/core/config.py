@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -17,9 +18,17 @@ class Settings(BaseSettings):
     app_name: str = "GreenChain AI"
     secret_key: str = "dev-only-change-me"
     access_token_minutes: int = 720
-    database_url: str = f"sqlite:///{(BACKEND_ROOT / 'greenchain.db').as_posix()}"
+    database_url: str = (
+        "sqlite:////tmp/greenchain.db"
+        if os.environ.get("VERCEL")
+        else f"sqlite:///{(BACKEND_ROOT / 'greenchain.db').as_posix()}"
+    )
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
-    storage_dir: str = str(BACKEND_ROOT / "storage")
+    storage_dir: str = (
+        "/tmp/greenchain-storage"
+        if os.environ.get("VERCEL")
+        else str(BACKEND_ROOT / "storage")
+    )
     max_upload_bytes: int = 10 * 1024 * 1024
     llm_api_key: str = ""
     llm_base_url: str = "https://api.openai.com/v1"

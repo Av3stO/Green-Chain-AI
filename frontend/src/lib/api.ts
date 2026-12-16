@@ -10,6 +10,36 @@ export interface User {
   preferred_language?: string;
   email_verified?: boolean;
   approval_required?: boolean;
+  access_token?: string;
+}
+
+const TOKEN_STORAGE_KEY = "gc_access_token";
+
+export function getAuthToken(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setAuthToken(token: string | undefined | null) {
+  if (typeof window === "undefined" || !token) return;
+  try {
+    window.sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+  } catch {
+    // ignore
+  }
+}
+
+export function clearAuthToken() {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+  } catch {
+    // ignore
+  }
 }
 
 export class ApiError extends Error {
@@ -26,8 +56,10 @@ export async function apiFetch<T = any>(
 ): Promise<T> {
   const isFormData =
     typeof FormData !== "undefined" && options.body instanceof FormData;
+  const token = getAuthToken();
   const headers: Record<string, string> = {
     "X-Requested-With": "greenchain",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(options.headers as Record<string, string> | undefined),
   };
@@ -36,6 +68,7 @@ export async function apiFetch<T = any>(
     ...options,
     headers,
     credentials: "include",
+    cache: "no-store",
   });
 
   const text = await res.text();
@@ -47,6 +80,9 @@ export async function apiFetch<T = any>(
   }
 
   if (!res.ok) {
+    if (res.status === 401) {
+      clearAuthToken();
+    }
     const msg =
       typeof data?.detail === "string"
         ? data.detail
@@ -61,8 +97,8 @@ export async function apiFetch<T = any>(
 export const api = {
   health: () => apiFetch("/health"),
   methodology: () => apiFetch("/methodology"),
-  login: (email: string, password: string, expectedRole?: string, rememberMe = false) =>
-    apiFetch<User>("/auth/login", {
+  login: async (email: string, password: string, expectedRole?: string, rememberMe = false) => {
+    const user = await apiFetch<User>("/auth/login", {
       method: "POST",
       body: JSON.stringify({
         email,
@@ -70,18 +106,24 @@ export const api = {
         ...(expectedRole ? { expected_role: expectedRole } : {}),
         remember_me: rememberMe,
       }),
-    }),
-  register: (
+    });
+    if (user?.access_token) setAuthToken(user.access_token);
+    return user;
+  },
+  register: async (
     name: string,
     email: string,
     password: string,
     role: "sme" | "investor" | "partner" | "reviewer",
     extra: Record<string, any> = {}
-  ) =>
-    apiFetch<User>("/auth/register", {
+  ) => {
+    const user = await apiFetch<User>("/auth/register", {
       method: "POST",
       body: JSON.stringify({ name, email, password, role, ...extra }),
-    }),
+    });
+    if (user?.access_token) setAuthToken(user.access_token);
+    return user;
+  },
   forgotPassword: (email: string) =>
     apiFetch<{ ok: boolean; message: string; dev_reset_token?: string }>("/auth/forgot-password", {
       method: "POST",
@@ -92,7 +134,13 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ token, new_password: newPassword }),
     }),
-  logout: () => apiFetch("/auth/logout", { method: "POST" }),
+  logout: async () => {
+    try {
+      return await apiFetch("/auth/logout", { method: "POST" });
+    } finally {
+      clearAuthToken();
+    }
+  },
   me: () => apiFetch<User>("/auth/me"),
   updateLanguagePreference: (preferred_language: string) =>
     apiFetch<User>("/auth/preferences", {

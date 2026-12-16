@@ -333,8 +333,8 @@ def _user_out(user: User) -> dict:
     }
 
 
-def _set_session(response: Response, user: User, remember_me: bool = False) -> None:
-    token = create_access_token(user.id, user.role)
+def _set_session(response: Response, user: User, remember_me: bool = False) -> str:
+    token = create_access_token(user.id, user.role, user.email)
     max_age = 30 * 24 * 3600 if remember_me else settings.access_token_minutes * 60
     response.set_cookie(
         "gc_session",
@@ -345,6 +345,7 @@ def _set_session(response: Response, user: User, remember_me: bool = False) -> N
         max_age=max_age,
         path="/",
     )
+    return token
 
 
 def _company_out(company: Company, private: bool) -> dict:
@@ -588,9 +589,9 @@ def register(body: RegisterIn, response: Response, request: Request, db: Session
 
     audit(db, user.id, "auth.register", "user", user.id, {"role": user.role, "status": status_val})
     db.commit()
-    if status_val == "active":
-        _set_session(response, user)
     out = _user_out(user)
+    if status_val == "active":
+        out["access_token"] = _set_session(response, user)
     out["approval_required"] = status_val == "pending_approval"
     return out
 
@@ -612,8 +613,10 @@ def login(body: LoginIn, response: Response, request: Request, db: Session = Dep
         )
     audit(db, user.id, "auth.login", "user", user.id, {"remember_me": body.remember_me})
     db.commit()
-    _set_session(response, user, remember_me=body.remember_me)
-    return _user_out(user)
+    token = _set_session(response, user, remember_me=body.remember_me)
+    out = _user_out(user)
+    out["access_token"] = token
+    return out
 
 
 @router.post("/auth/forgot-password")

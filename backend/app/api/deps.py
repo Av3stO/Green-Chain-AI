@@ -23,6 +23,8 @@ def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
     except jwt.PyJWTError:
         raise HTTPException(status_code=401, detail="Your session has expired. Sign in again.") from None
     user = db.get(User, payload.get("sub"))
+    if user is None and payload.get("email"):
+        user = db.query(User).filter(User.email == payload.get("email")).one_or_none()
     if user is None or user.status != "active":
         raise HTTPException(status_code=401, detail="This account cannot sign in.")
     if request.method in {"POST", "PATCH", "PUT", "DELETE"} and request.cookies.get("gc_session") and not header_ok(request):

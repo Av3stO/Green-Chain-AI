@@ -1,0 +1,12 @@
+{
+  "name": "greenchain-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "cd backend && C:\\Users\\abhin\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run start -- -p 3000",
+    "lint": "npm --prefix frontend run lint"
+  }
+}

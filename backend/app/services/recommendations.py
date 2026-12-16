@@ -1,0 +1,145 @@
+TEMPLATES = {
+    "low_renewable": {
+        "title": "Raise the renewable share of electricity",
+        "problem": "Renewable electricity is below 40% of consumption in this assessment.",
+        "suggested_action": "Request renewable supply options or renewable energy certificates from the distribution utility, and record the retired volume against the same reporting period.",
+        "why_it_matters": "Electricity is the largest weighted environmental indicator in this prototype, so a documented renewable share improves both the energy score and finance-readiness evidence.",
+        "priority": "high",
+        "timeframe": "1–2 quarters",
+        "metric_to_track": "renewable_electricity_pct",
+        "expert_recommended": False,
+    },
+    "missing_scope2": {
+        "title": "Complete the Scope 2 inventory",
+        "problem": "Electricity is reported without a Scope 2 emissions figure.",
+        "suggested_action": "Calculate Scope 2 with a named location-based or market-based emission factor and attach the worksheet.",
+        "why_it_matters": "Emissions intensity stays out of the score until both scopes are present, and reviewers cannot check consistency with the electricity bill.",
+        "priority": "high",
+        "timeframe": "2–4 weeks",
+        "metric_to_track": "scope2_tco2e",
+        "expert_recommended": True,
+    },
+    "low_recycling": {
+        "title": "Increase waste sent to recycling or reuse",
+        "problem": "Less than half of reported waste is recycled or reused.",
+        "suggested_action": "Separate high-volume streams (packaging, scrap, organic) and keep weighbridge or vendor receipts for the recycled fraction.",
+        "why_it_matters": "The waste indicator is the recycling rate. Receipts also raise evidence coverage.",
+        "priority": "medium",
+        "timeframe": "1 quarter",
+        "metric_to_track": "waste_recycled_kg",
+        "expert_recommended": False,
+    },
+    "invalid_recycling": {
+        "title": "Resolve the waste total",
+        "problem": "Recycled waste is higher than total waste, so the waste indicator was not scored.",
+        "suggested_action": "Reconcile the two figures with the waste vendor report and correct the smaller error before requesting review.",
+        "why_it_matters": "An arithmetic inconsistency is a review flag. It does not reject the company, but it blocks a credible waste score.",
+        "priority": "high",
+        "timeframe": "This week",
+        "metric_to_track": "waste_total_kg",
+        "expert_recommended": False,
+    },
+    "low_safety_training": {
+        "title": "Extend safety training coverage",
+        "problem": "Safety training coverage is below 90%.",
+        "suggested_action": "Schedule the remaining workforce, including contract staff if they are in scope, and keep the attendance record as evidence.",
+        "why_it_matters": "Training coverage is the largest social indicator in this prototype.",
+        "priority": "medium",
+        "timeframe": "1 quarter",
+        "metric_to_track": "safety_training_pct",
+        "expert_recommended": False,
+    },
+    "missing_workforce_policy": {
+        "title": "Adopt a workforce policy",
+        "problem": "No workforce policy is recorded.",
+        "suggested_action": "Approve a short policy covering working conditions and non-discrimination, and upload the signed copy.",
+        "why_it_matters": "Policy indicators are binary in this prototype. A documented policy is also basic evidence for buyers and lenders.",
+        "priority": "medium",
+        "timeframe": "1 quarter",
+        "metric_to_track": "has_workforce_policy",
+        "expert_recommended": False,
+    },
+    "missing_grievance": {
+        "title": "Document a grievance channel",
+        "problem": "No worker grievance process is recorded.",
+        "suggested_action": "Publish a named channel and an owner for worker concerns, and describe the non-retaliation rule.",
+        "why_it_matters": "The social score includes this indicator only when the answer is yes or no. Unknown stays out of the score and lowers completeness.",
+        "priority": "medium",
+        "timeframe": "1 quarter",
+        "metric_to_track": "has_grievance_process",
+        "expert_recommended": False,
+    },
+    "missing_sustainability_policy": {
+        "title": "Approve a sustainability policy",
+        "problem": "No sustainability policy is recorded.",
+        "suggested_action": "Write a one-page policy with the environmental topics the company actually manages, and have management approve it.",
+        "why_it_matters": "A missing policy scores as a governance gap and weakens finance readiness.",
+        "priority": "high",
+        "timeframe": "1 quarter",
+        "metric_to_track": "has_sustainability_policy",
+        "expert_recommended": False,
+    },
+    "missing_compliance": {
+        "title": "Record the compliance process",
+        "problem": "No environmental or labour compliance process is recorded.",
+        "suggested_action": "List the permits and filings the company tracks, who owns them, and the review cadence.",
+        "why_it_matters": "Reviewers and finance providers look for a process, not only a performance number.",
+        "priority": "medium",
+        "timeframe": "1 quarter",
+        "metric_to_track": "has_compliance_process",
+        "expert_recommended": False,
+    },
+    "missing_esg_oversight": {
+        "title": "Name an ESG owner",
+        "problem": "No manager or committee is recorded as accountable for sustainability performance.",
+        "suggested_action": "Assign oversight to a named role and note how often results are reviewed.",
+        "why_it_matters": "Oversight is a governance indicator. Naming an owner also makes the improvement plan operable.",
+        "priority": "high",
+        "timeframe": "2–4 weeks",
+        "metric_to_track": "has_esg_oversight",
+        "expert_recommended": False,
+    },
+    "missing_target": {
+        "title": "Set one measurable sustainability target",
+        "problem": "No time-bound sustainability target is recorded.",
+        "suggested_action": "Choose one baseline metric already in this assessment and set a dated target the operating team can track.",
+        "why_it_matters": "Targets are a separate finance-readiness dimension. They do not change the ESG performance score.",
+        "priority": "high",
+        "timeframe": "1 quarter",
+        "metric_to_track": "has_reduction_target",
+        "expert_recommended": False,
+    },
+    "low_evidence": {
+        "title": "Link documents to the quantitative metrics",
+        "problem": "Evidence coverage is below 70% of the quantitative metrics that have values.",
+        "suggested_action": "Upload bills or reports and confirm the extracted fields so each quantity points at a source file.",
+        "why_it_matters": "Evidence coverage is shown separately from the ESG score and is weighted in finance readiness.",
+        "priority": "high",
+        "timeframe": "2–4 weeks",
+        "metric_to_track": "evidence_coverage",
+        "expert_recommended": False,
+    },
+    "incomplete_data": {
+        "title": "Fill the remaining required fields",
+        "problem": "Data completeness is below 80%.",
+        "suggested_action": "Return to the assessment wizard and either enter the missing fields or mark them unknown. Unknown stays out of the performance score.",
+        "why_it_matters": "Completeness is not the same as a good score. Reviewers need to see what was measured.",
+        "priority": "medium",
+        "timeframe": "This week",
+        "metric_to_track": "data_completeness",
+        "expert_recommended": False,
+    },
+}
+
+PRIORITY_ORDER = {"high": 0, "medium": 1, "low": 2}
+
+
+def build_recommendations(gaps: list[str]) -> list[dict]:
+    rows = []
+    for gap in gaps:
+        template = TEMPLATES.get(gap)
+        if not template:
+            continue
+        rows.append({**template, "gap": gap, "source": "deterministic", "status": "open"})
+    rows.sort(key=lambda item: PRIORITY_ORDER.get(item["priority"], 9))
+    return rows

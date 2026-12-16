@@ -1,0 +1,102 @@
+Method,Endpoint,Auth Required,Role,Purpose,Frontend Consumer
+GET,/api/v1/health,No,Public,Service health & blockchain/LLM status,"page.tsx"
+GET,/api/v1/methodology,No,Public,Scoring weights & indicator definitions,Public/Docs
+POST,/api/v1/auth/register,No,Public,Role-specific registration (blocks admin; reviewer pending_approval),"page.tsx, auth/page.tsx"
+POST,/api/v1/auth/login,No,Public,Cookie+JWT sign-in with role check & remember_me,"page.tsx, auth/page.tsx"
+POST,/api/v1/auth/forgot-password,No,Public,Issue SHA-256 reset token (1h expiry),"auth/page.tsx"
+POST,/api/v1/auth/reset-password,No,Public,Reset password using token,"auth/page.tsx"
+POST,/api/v1/auth/logout,Yes,Any,Clear gc_session cookie & audit,"Navbar.tsx, AppShell.tsx"
+GET,/api/v1/auth/me,Yes,Any,Return current authenticated user,"Navbar.tsx, workspaces"
+POST,/api/v1/auth/change-password,Yes,Any,Change current password,API
+PATCH,/api/v1/auth/preferences,Yes,Any,Update preferred_language (en/hi/mr/ta),"i18n.tsx"
+POST,/api/v1/companies,Yes,sme,Create SME company profile,"auth/page.tsx, sme/page.tsx"
+GET,/api/v1/companies/me,Yes,sme,Get owned company profile,"sme/page.tsx"
+PATCH,/api/v1/companies/me,Yes,sme,Update owned company profile,"sme/page.tsx"
+GET,/api/v1/companies/me/periods,Yes,sme,List reporting periods,"sme/page.tsx"
+POST,/api/v1/companies/me/periods,Yes,sme,Create reporting period,API
+GET,/api/v1/companies/me/metrics,Yes,sme,List normalized sustainability metrics,"sme/page.tsx"
+POST,/api/v1/companies/me/metrics,Yes,sme,Upsert sustainability metrics,"sme/page.tsx"
+PATCH,/api/v1/metrics/{metric_id},Yes,sme,Update single metric,API
+POST,/api/v1/documents,Yes,sme,Upload evidence file (PDF/CSV/PNG/JPG) with SHA-256,"sme/page.tsx"
+GET,/api/v1/documents,Yes,sme,List company documents,"sme/page.tsx"
+GET,/api/v1/documents/{document_id},Yes,sme/reviewer,Get document metadata,API
+GET,/api/v1/documents/{document_id}/download,Yes,sme/reviewer,Download stored document,API
+GET,/api/v1/documents/{document_id}/preview,Yes,sme/reviewer,Preview extracted text,"reviewer/page.tsx"
+POST,/api/v1/documents/{document_id}/extract,Yes,sme,Run LLM or deterministic extraction,"sme/page.tsx"
+POST,/api/v1/documents/{document_id}/confirm,Yes,sme,Confirm extracted fields into metrics,"sme/page.tsx"
+GET,/api/v1/companies/me/assessments,Yes,sme,List assessments,"sme/page.tsx"
+POST,/api/v1/assessments,Yes,sme,Create assessment,API
+GET,/api/v1/assessments/{assessment_id},Yes,sme/reviewer,Get assessment detail,API
+POST,/api/v1/assessments/{assessment_id}/calculate,Yes,sme,Run deterministic ESG & Readiness scoring,"sme/page.tsx"
+POST,/api/v1/assessments/{assessment_id}/analyze,Yes,sme,Trigger recommendation analysis,API
+GET,/api/v1/assessments/{assessment_id}/recommendations,Yes,sme,List gap-linked recommendations,"sme/page.tsx"
+POST,/api/v1/assessments/{assessment_id}/request-review,Yes,sme,Submit assessment to Reviewer queue,"sme/page.tsx"
+GET,/api/v1/companies/me/evidence,Yes,sme,List evidence links,API
+GET,/api/v1/companies/me/dashboard,Yes,sme,Consolidated SME dashboard payload,"sme/page.tsx"
+GET,/api/v1/opportunities,Yes,Any,List finance opportunities,API
+GET,/api/v1/companies/me/opportunities,Yes,sme,Ranked finance opportunities for SME,"sme/page.tsx"
+GET,/api/v1/companies/me/passport,Yes,sme,Shareable Sustainability Passport payload,"sme/page.tsx"
+POST,/api/v1/analytics/ask,Yes,sme,AI Analytics Q&A on SME assessment,"sme/page.tsx"
+GET,/api/v1/reviewer/queue,Yes,reviewer/admin,List verification cases,API
+GET,/api/v1/reviewer/dashboard,Yes,reviewer/admin,Reviewer queue & stats,"reviewer/page.tsx"
+GET,/api/v1/reviewer/cases/{case_id},Yes,reviewer/admin,Detailed case inspection,"reviewer/page.tsx"
+POST,/api/v1/reviewer/cases/{case_id}/decision,Yes,reviewer/admin,Record approve/reject/request_info,"reviewer/page.tsx"
+GET,/api/v1/reviewer/history,Yes,reviewer/admin,Reviewer decision history,"reviewer/page.tsx"
+POST,/api/v1/credentials/{assessment_id}/issue,Yes,reviewer/admin,Issue & anchor credential manifest,"reviewer/page.tsx"
+GET,/api/v1/credentials/{credential_id},No,Public,Get credential manifest,"verify/[id]/page.tsx"
+GET,/api/v1/credentials/{credential_id}/verify,No,Public,Verify manifest hash integrity,"verify/[id]/page.tsx"
+POST,/api/v1/credentials/{credential_id}/revoke,Yes,reviewer/admin,Revoke credential anchor,API
+GET,/api/v1/investor/profile,Yes,investor,Get investor mandate profile,"investor/page.tsx"
+POST,/api/v1/investor/profile,Yes,investor,Save investor mandate profile,"investor/page.tsx"
+GET,/api/v1/investor/matches,Yes,investor,Explainable SME matches,"investor/page.tsx"
+GET,/api/v1/investor/dashboard,Yes,investor,Investor dashboard summary,"investor/page.tsx"
+POST,/api/v1/investor/shortlist,Yes,investor,Add SME to shortlist,"investor/page.tsx"
+DELETE,/api/v1/investor/shortlist/{company_id},Yes,investor,Remove SME from shortlist,"investor/page.tsx"
+GET,/api/v1/investor/shortlist,Yes,investor,List shortlisted SMEs,"investor/page.tsx"
+POST,/api/v1/investor/interest,Yes,investor,Express funding interest to SME,"investor/page.tsx"
+GET,/api/v1/investor/interest,Yes,investor,List sent interest requests,"investor/page.tsx"
+POST,/api/v1/companies/me/interest/{interest_id}/accept,Yes,sme,SME accepts investor interest,API
+GET,/api/v1/notifications,Yes,Any,List user notifications,"AppShell.tsx"
+POST,/api/v1/notifications/{notification_id}/read,Yes,Any,Mark notification read,"AppShell.tsx"
+GET,/api/v1/admin/overview,Yes,admin,Platform counts & status,"admin/page.tsx"
+GET,/api/v1/admin/users,Yes,admin,List platform users,"admin/page.tsx"
+PATCH,/api/v1/admin/users/{user_id},Yes,admin,Update user status (active/suspended),"admin/page.tsx"
+GET,/api/v1/admin/assessments,Yes,admin,List all assessments,"admin/page.tsx"
+GET,/api/v1/admin/opportunities,Yes,admin,List all finance opportunities,"admin/page.tsx"
+POST,/api/v1/admin/opportunities,Yes,admin,Create finance opportunity,API
+GET,/api/v1/admin/agent-runs,Yes,admin,List AI agent run logs,"admin/page.tsx"
+GET,/api/v1/admin/blockchain-transactions,Yes,admin,List chain anchors,"admin/page.tsx"
+GET,/api/v1/admin/audit-logs,Yes,admin,List audit logs,"admin/page.tsx"
+GET,/api/v1/admin/settings,Yes,admin,Read system configuration flags,"admin/page.tsx"
+GET,/api/v1/partners,No,Public,List/filter Green Partners directory,"partners/page.tsx"
+GET,/api/v1/partners/recommended,Yes,sme,AI-matched partners for SME gaps,"sme/page.tsx"
+POST,/api/v1/partners/requests,Yes,sme,Send partnership request,"sme/page.tsx"
+GET,/api/v1/companies/me/partnership-requests,Yes,sme,List SME partnership requests,"sme/page.tsx"
+PATCH,/api/v1/companies/me/partnership-requests/{req_id},Yes,sme,Accept/reject partner proposal,"sme/page.tsx"
+GET,/api/v1/partner/profile,Yes,partner,Get own partner profile,"partner/page.tsx"
+POST,/api/v1/partner/profile,Yes,partner,Create/update partner profile,"partner/page.tsx"
+GET,/api/v1/partner/requests,Yes,partner,List inbound SME requests,"partner/page.tsx"
+PATCH,/api/v1/partner/requests/{req_id},Yes,partner,Update request status & note,"partner/page.tsx"
+GET,/api/v1/admin/partners,Yes,admin,List partners for verification,"admin/page.tsx"
+PATCH,/api/v1/admin/partners/{partner_id}/verify,Yes,admin,Verify/reject partner profile,"admin/page.tsx"
+GET,/api/v1/eco/dashboard,Yes,sme,Full ECO Token summary,"sme/page.tsx, EcoTokenWorkspace.tsx"
+GET,/api/v1/eco/wallet,Yes,sme,Synced ECO Token wallet,"EcoTokenWorkspace.tsx"
+GET,/api/v1/eco/transactions,Yes,sme,ECO Token ledger transactions,"EcoTokenWorkspace.tsx"
+GET,/api/v1/eco/rewards,Yes,sme,Rules, claims & AI recommendations,"EcoTokenWorkspace.tsx"
+POST,/api/v1/eco/rewards/claim,Yes,sme,Submit verified activity claim,"EcoTokenWorkspace.tsx"
+GET,/api/v1/eco/redemptions,Yes,sme,Marketplace catalog & vouchers,"EcoTokenWorkspace.tsx"
+POST,/api/v1/eco/redeem,Yes,sme,Redeem reward item (body utility_id),"EcoTokenWorkspace.tsx"
+POST,/api/v1/eco/redeem/{utility_id},Yes,sme,Redeem reward item (path utility_id),API
+GET,/api/v1/eco/analytics,Yes,sme,Monthly stats & AI recommendations,"EcoTokenWorkspace.tsx"
+GET,/api/v1/admin/eco/overview,Yes,admin,Totals, claims, rules, catalog,"admin/page.tsx"
+POST,/api/v1/admin/eco/activities/{activity_id}/review,Yes,admin,Approve/reject/suspend reward claim,"admin/page.tsx"
+POST,/api/v1/admin/eco/catalog,Yes,admin,Add marketplace catalog item,"admin/page.tsx"
+PATCH,/api/v1/admin/eco/catalog/{utility_id},Yes,admin,Update marketplace catalog item,API
+GET,/api/v1/admin/eco/rules,Yes,admin,List ECO reward rules,"admin/page.tsx"
+PATCH,/api/v1/admin/eco/rules/{activity_key},Yes,admin,Update ECO reward rule,"admin/page.tsx"
+POST,/api/v1/contact,No,Public,Submit contact inquiry,"contact/page.tsx"
+GET,/api/v1/admin/contact-messages,Yes,admin,List contact submissions,API
+GET,/api/v1/blog,No,Public,List/search blog posts,"blog/page.tsx"
+GET,/api/v1/blog/{slug},No,Public,Get single blog post,"blog/[slug]/page.tsx"
+POST,/api/v1/admin/blog,Yes,admin,Create blog post,API
+POST,/api/v1/chat,No,Public,Multilingual AI assistant chat,"ChatWidget.tsx"
